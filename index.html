@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Store Download</title>
+</head>
+<body>
+
+<label>STKN No:</label><br>
+<input type="text" id="stkn" value="" style="width:350px;"><br><br>
+
+<label>Store Codes (one per line):</label><br>
+<textarea id="storeCodes" style="width:350px;height:160px;"></textarea><br><br>
+
+<button onclick="openLogin()">Login First</button>
+<br><br>
+
+<button onclick="downloadAll()">Download All Store Files</button>
+
+<script>
+function openLogin(){
+    window.open("https://rgbu.gbua.eu-frankfurt-1.oci.oraclecloud.com/qv430e4ojngl2edsou9k/xmlpserver/servlet/home", "_blank");
+}
+
+function downloadAll() {
+    var stkn = document.getElementById("stkn").value.trim();
+    var codes = document.getElementById("storeCodes").value.trim().split(/\r?\n/);
+
+    if (stkn === "") {
+        alert("Please enter STKN No.");
+        return;
+    }
+    if (codes.length === 0) {
+        alert("Please enter store codes.");
+        return;
+    }
+
+    var d = new Date();
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var formattedDate = ("0" + d.getDate()).slice(-2) + "-" + months[d.getMonth()] + "-" + d.getFullYear();
+
+    codes.forEach(function(code) {
+        code = code.trim();
+        if (code.length > 0) {
+
+            var url = "https://rgbu.gbua.eu-frankfurt-1.oci.oraclecloud.com/qv430e4ojngl2edsou9k/xmlpserver/servlet/xdo?_xdo=%2FCustom%2FApparelGroupReports%2FStoreOperations%2FStoreManager%2FSIM_STORE_STOCK_INQUIRY.xdo" +
+                      "&_sTkn=" + encodeURIComponent(stkn) +
+                      "&_paramsP_STORE_div_input=" + encodeURIComponent(code) +
+                      "&_paramsP_STORE=" + encodeURIComponent(code) +
+                      "&_xt=" + encodeURIComponent(code + "_" + formattedDate) +
+                      "&_xf=xlsx&fromLoadingPage=true&_id=reportViewApply";
+
+            window.open(url, "_blank");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
